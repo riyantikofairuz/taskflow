@@ -11,22 +11,14 @@ class TaskCubit extends Cubit<TaskState> {
   int _idCounter = 4;
 
   static const List<TaskModel> _initialSampleTasks = [
-    TaskModel(
-      id: 'task_1',
-      title: 'Kerjakan Laporan Praktikum 05 Flutter',
-      priority: TaskPriority.high,
-    ),
+    TaskModel(id: 'task_1', title: 'Tugas PPB', priority: TaskPriority.high),
     TaskModel(
       id: 'task_2',
-      title: 'Review Materi Cubit & State Management',
+      title: 'Tugas KBD',
       priority: TaskPriority.medium,
       isCompleted: true,
     ),
-    TaskModel(
-      id: 'task_3',
-      title: 'Diskusi Kelompok Proyek Mobile App',
-      priority: TaskPriority.low,
-    ),
+    TaskModel(id: 'task_3', title: 'Tugas PPL', priority: TaskPriority.low),
   ];
 
   /// Memuat daftar tugas awal dengan simulasi loading selama 1 detik.
@@ -62,11 +54,7 @@ class TaskCubit extends Cubit<TaskState> {
       priority: priority,
     );
 
-    emit(
-      currentState.copyWith(
-        tasks: [newTask, ...currentState.tasks],
-      ),
-    );
+    emit(currentState.copyWith(tasks: [newTask, ...currentState.tasks]));
   }
 
   /// Mengubah status selesai/belum selesai dari tugas berdasarkan [id].
@@ -89,8 +77,9 @@ class TaskCubit extends Cubit<TaskState> {
     final currentState = state;
     if (currentState is! TaskLoaded) return;
 
-    final updatedTasks =
-        currentState.tasks.where((task) => task.id != id).toList();
+    final updatedTasks = currentState.tasks
+        .where((task) => task.id != id)
+        .toList();
 
     emit(currentState.copyWith(tasks: updatedTasks));
   }
